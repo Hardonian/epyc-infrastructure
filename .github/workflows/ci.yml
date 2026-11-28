@@ -16,6 +16,7 @@ jobs:
           python-version: "3.11"
       - run: python3 tests/test_benchmark_schema.py
       - run: python3 -m json.tool benchmarks/schemas/benchmark-schema.json > /dev/null
+      - run: python3 -m pip install pyyaml
       - run: |
           python3 -c "import yaml; yaml.safe_load(open('configs/serving-profiles/ollama-lanes.yaml')); yaml.safe_load(open('configs/routing-policies/policies.yaml'))"
 
